@@ -3,6 +3,10 @@ import axios from "axios";
 import HouseCard from "../components/HouseCard";
 import AddHouse from "../components/AddHouse";
 
+import house1 from "../images/house1.jpg";
+import house2 from "../images/house2.jpg";
+import house3 from "../images/house3.jpg";
+
 function Home() {
   const [houses, setHouses] = useState([]);
   const [search, setSearch] = useState("");
@@ -42,9 +46,16 @@ function Home() {
           .filter((house) =>
             house.location.toLowerCase().includes(search.toLowerCase())
           )
-          .map((house) => (
+          .map((house, index) => (
             <HouseCard
               key={house._id}
+              image={
+                index % 3 === 0
+                  ? house1
+                  : index % 3 === 1
+                  ? house2
+                  : house3
+              }
               title={house.title}
               location={house.location}
               rent={house.rent}

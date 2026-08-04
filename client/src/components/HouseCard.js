@@ -11,33 +11,24 @@ function HouseCard({ image, title, location, rent, owner }) {
         boxShadow: "0 2px 8px rgba(0,0,0,0.2)",
       }}
     >
-      {image && (
-        <img
-          src={image}
-          alt={title}
-          style={{
-            width: "250px",
-            height: "170px",
-            borderRadius: "10px",
-          }}
-        />
-      )}
+      <img
+        src={image}
+        alt={title}
+        style={{
+          width: "250px",
+          height: "170px",
+          borderRadius: "10px",
+          objectFit: "cover",
+        }}
+      />
 
       <h3>{title}</h3>
-
-      <p>📍 Location: {location}</p>
-
+      <p>📍 {location}</p>
       <p>💰 Rent: ₹{rent} / month</p>
-
       <p>👤 Owner: {owner}</p>
 
-      <button style={{ marginRight: "10px" }}>
-        Contact Owner
-      </button>
-
-      <button>
-        View Details
-      </button>
+      <button>Contact Owner</button>
+      <button>View Details</button>
     </div>
   );
 }
